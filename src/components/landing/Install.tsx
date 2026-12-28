@@ -8,7 +8,7 @@ const platforms: {
   icon: ReactNode;
   name: string;
   method: string;
-  command: string;
+  command?: string;
 }[] = [
   {
     icon: <Terminal className="size-5" />,
@@ -25,8 +25,7 @@ const platforms: {
   {
     icon: <Container className="size-5" />,
     name: "Windows",
-    method: "WinGet",
-    command: app.install.windows,
+    method: "Installer",
   },
 ];
 
@@ -56,9 +55,18 @@ const Install = () => (
                 {platform.method}
               </span>
             </div>
-            <code className="block overflow-x-auto rounded-md bg-muted px-3 py-2.5 font-mono text-xs leading-relaxed">
-              {platform.command}
-            </code>
+            {platform.command ? (
+              <code className="block overflow-x-auto rounded-md bg-muted px-3 py-2.5 font-mono text-xs leading-relaxed">
+                {platform.command}
+              </code>
+            ) : (
+              <a
+                href={app.links.releases}
+                className="text-primary text-sm underline-offset-4 hover:underline"
+              >
+                Download the .msi from GitHub Releases
+              </a>
+            )}
           </div>
         ))}
       </div>
@@ -75,12 +83,12 @@ const Install = () => (
       </div>
 
       <p className="mt-6 text-center text-muted-foreground text-sm">
-        Also available as{" "}
+        Every download is on{" "}
         <a
           href={app.links.releases}
           className="text-primary underline-offset-4 hover:underline"
         >
-          Flatpak, .deb, and .msi packages
+          GitHub Releases
         </a>
       </p>
     </div>
