@@ -41,8 +41,7 @@ const app = {
   },
   install: {
     macos: "brew install --cask omnidotdev/tap/omni-terminal",
-    windows: "winget install Omni.Terminal",
-    arch: "yay -S omni-terminal-bin",
+    arch: "paru -S omnidotdev-terminal-bin",
     cargo:
       "cargo install --git https://github.com/omnidotdev/terminal -p omni-terminal",
   },
