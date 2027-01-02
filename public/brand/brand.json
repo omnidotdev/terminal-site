@@ -1,6 +1,7 @@
 {
   "productId": "omni-terminal",
   "name": "Omni Terminal",
-  "version": "5a69a3313d56",
-  "color": "#1447e6"
+  "version": "0dc719ec0bf3",
+  "color": "#00647f",
+  "appIconBackground": "#ffffff"
 }
