@@ -10,7 +10,7 @@ const app = {
   icon: "⎉",
   tagline: "Your Aperture to the Universe",
   description:
-    "A GPU-accelerated terminal emulator built in Rust, designed for developers who demand speed and extensibility.",
+    "A free, open source terminal for macOS, Linux, Windows, Android and the browser. Built in Rust and drawn by your graphics card.",
   keywords: [
     "terminal",
     "terminal emulator",
@@ -30,7 +30,8 @@ const app = {
     github: "https://github.com/omnidotdev/terminal",
     discord: "https://discord.gg/omnidotdev",
     threads: "https://www.threads.com/@omnidotdev",
-    releases: "https://github.com/omnidotdev/terminal/releases",
+    releases: "https://github.com/omnidotdev/terminal/releases/latest",
+    android: "https://docs.omni.dev/products/omni-terminal/android",
     feedback: "https://backfeed.omni.dev/workspaces/omni/projects/terminal",
   },
   // Legal links mirror the omni-api catalog SSOT
@@ -38,12 +39,6 @@ const app = {
     privacy: "https://omni.dev/legal/privacy",
     terms: "https://omni.dev/legal/terms",
     cookies: "https://omni.dev/legal/cookies",
-  },
-  install: {
-    macos: "brew install --cask omnidotdev/tap/omni-terminal",
-    arch: "paru -S omnidotdev-terminal-bin",
-    cargo:
-      "cargo install --git https://github.com/omnidotdev/terminal -p omni-terminal",
   },
 };
 

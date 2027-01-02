@@ -3,8 +3,8 @@
  *
  * omni-api owns every product logo. Instead of keeping its own copies, the app
  * syncs the kit (mark, favicon, app icons, `brand.json`) and commits it, so
- * builds never touch the network. The favicon links and the landing hero both
- * read from `/brand/...`.
+ * builds never touch the network. The favicon and apple-touch-icon links read
+ * from `/brand/...`.
  *
  * The product id comes from `productId` in `src/lib/config/app.config.ts`.
  * A missing id, an unknown product, or a network failure warns and exits 0,
@@ -12,19 +12,23 @@
  */
 import { copyFile } from "node:fs/promises";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 
 import { syncBrandKit } from "@omnidotdev/providers/brand-sync";
 
 import app from "../src/lib/config/app.config";
 
-const PUBLIC_DIR = join(import.meta.dirname, "..", "public");
+const PUBLIC_DIR = fileURLToPath(new URL("../public", import.meta.url));
 const BRAND_DIR = join(PUBLIC_DIR, "brand");
 
 /** Catalog request timeout, so an unreachable API cannot hang the script. */
 const CATALOG_TIMEOUT_MS = 15_000;
 
-const fetchWithTimeout: typeof fetch = (input, init) =>
-  fetch(input, { ...init, signal: AbortSignal.timeout(CATALOG_TIMEOUT_MS) });
+const fetchWithTimeout = Object.assign(
+  (input: RequestInfo | URL, init?: RequestInit) =>
+    fetch(input, { ...init, signal: AbortSignal.timeout(CATALOG_TIMEOUT_MS) }),
+  { preconnect: fetch.preconnect },
+);
 
 const syncBrand = async () => {
   const productId = app.productId.trim();
